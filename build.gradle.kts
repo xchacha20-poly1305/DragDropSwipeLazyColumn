@@ -14,7 +14,11 @@ kotlin {
     android {
         namespace = "com.ernestoyaquello.dragdropswipelazycolumn"
         buildToolsVersion = "37.0.0"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         minSdk = 23
         androidResources {
             enable = true
