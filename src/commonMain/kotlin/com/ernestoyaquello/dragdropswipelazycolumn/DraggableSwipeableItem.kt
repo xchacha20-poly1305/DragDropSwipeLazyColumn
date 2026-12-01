@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -169,7 +169,7 @@ fun <TItem> DraggableSwipeableItemScope<TItem>.DraggableSwipeableItem(
         itemState.animatedOffsetInPx
     }
     val animatedOffsetInPxApplied by remember(animatedOffsetInPx) {
-        derivedStateOf {
+        computedStateOf {
             animatedOffsetInPx.value != 0f || animatedOffsetInPx.isRunning
         }
     }
