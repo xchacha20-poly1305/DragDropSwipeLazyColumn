@@ -6,13 +6,10 @@ import androidx.compose.animation.core.Spring.DampingRatioNoBouncy
 import androidx.compose.animation.core.Spring.StiffnessMedium
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -23,17 +20,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
-import com.ernestoyaquello.dragdropswipelazycolumn.AllowedSwipeDirections.All
-import com.ernestoyaquello.dragdropswipelazycolumn.AllowedSwipeDirections.None
-import com.ernestoyaquello.dragdropswipelazycolumn.config.DraggableSwipeableItemColors
-import com.ernestoyaquello.dragdropswipelazycolumn.config.SwipeableItemShapes
-import com.ernestoyaquello.dragdropswipelazycolumn.state.rememberDragDropSwipeLazyColumnState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
@@ -234,11 +225,11 @@ private fun <TItem> EnsureNewItemAddedAtTheEndIsScrolledTo(
         snapshotFlow {
             itemsState.value to state.layoutInfo.totalItemsCount
         }
-            .filter { (items, totalItemsCount) ->
+            .filter { [items, totalItemsCount] ->
                 // Wait until all items are available in the layout
                 items.size == totalItemsCount
             }
-            .map { (items, _) ->
+            .map { [items, _] ->
                 getItemKeys(items)
             }
             .filter { itemKeys ->

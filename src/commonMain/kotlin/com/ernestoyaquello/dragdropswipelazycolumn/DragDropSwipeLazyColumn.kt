@@ -315,10 +315,10 @@ private fun ApplyOffsetIfNeeded(
         snapshotFlow {
             itemState.isBeingDragged to itemState.offsetTargetInPx
         }
-            .filter { (_, offsetTargetInPx) ->
+            .filter { [_, offsetTargetInPx] ->
                 itemState.animatedOffsetInPx.targetValue != offsetTargetInPx
             }
-            .collect { (isBeingDragged, offsetTargetInPx) ->
+            .collect { [isBeingDragged, offsetTargetInPx] ->
                 if (isBeingDragged) {
                     // The user is dragging the item, so let's move it immediately to follow
                     itemState.animatedOffsetInPx.snapTo(
@@ -364,11 +364,11 @@ private fun ScrollToRevealDraggedItemIfNeeded(
                 currentItemIndexState.intValue,
             )
         }
-            .filter { (_, currentDragIndex, currentItemIndex) ->
+            .filter { [_, currentDragIndex, currentItemIndex] ->
                 itemState.isBeingDragged && // item must be being dragged
                         currentDragIndex == currentItemIndex // item must be positioned correctly
             }
-            .map { (offsetTargetInPx, _, _) ->
+            .map { [offsetTargetInPx, _, _] ->
                 val draggedItemInfo = lazyListState.layoutInfo.visibleItemsInfo.find { itemInfo ->
                     itemInfo.key == itemState.itemKey
                 }
@@ -407,7 +407,7 @@ private fun ScrollToRevealDraggedItemIfNeeded(
                 return@map null
             }
             .filterNotNull()
-            .map { (totalHiddenRatio, isHiddenPartAtTheEnd) ->
+            .map { [totalHiddenRatio, isHiddenPartAtTheEnd] ->
                 // The item is being dragged beyond the list edge, so we scroll the list to make
                 // it catch up to the dragged item, allowing the user to drag this item over
                 // other ones that might not currently be visible.
@@ -462,15 +462,15 @@ private fun <TItem> ReorderItemsIfNeeded(
                 lazyListState.layoutInfo,
             )
         }
-            .filter { (offsetTargetInPx, currentDragIndex, _) ->
+            .filter { [offsetTargetInPx, currentDragIndex, _] ->
                 offsetTargetInPx != 0f && // item is not on its original position
                         (currentDragIndex == null || currentDragIndex == currentItemIndexState.intValue) // item no longer dragged, or dragged at its current position
             }
-            .map { (offsetTargetInPx, _, layoutInfo) ->
+            .map { [offsetTargetInPx, _, layoutInfo] ->
                 offsetTargetInPx to layoutInfo
             }
             .distinctUntilChanged()
-            .collect { (offsetTargetInPx, layoutInfo) ->
+            .collect { [offsetTargetInPx, layoutInfo] ->
                 val draggedItemInfo = layoutInfo.visibleItemsInfo.find {
                     it.key == itemState.itemKey
                 }
@@ -719,14 +719,14 @@ private fun <TItem> ReorderItemsIfNeeded(
                     // the list animations to stop working temporarily, but that's just pretty much
                     // impossible to avoid.
                     val itemToKeepInAnchoredPosition = reorderedItemIndexToOffset
-                        .filter { (_, newOffset) ->
+                        .filter { [_, newOffset] ->
                             newOffset <= 0
                         }
-                        .maxByOrNull { (newIndex, _) ->
+                        .maxByOrNull { [newIndex, _] ->
                             newIndex
                         }
                     if (itemToKeepInAnchoredPosition != null) {
-                        val (itemIndex, itemOffset) = itemToKeepInAnchoredPosition
+                        val [itemIndex, itemOffset] = itemToKeepInAnchoredPosition
                         lazyListState.requestScrollToItem(
                             index = itemIndex,
                             scrollOffset = -itemOffset,
@@ -761,10 +761,10 @@ private fun <TItem> NotifyItemIndicesChangedIfNeeded(
                 orderedItemsState.value,
             )
         }
-            .filter { (isBeingDragged, pendingReorderCallbackInvocation, _) ->
+            .filter { [isBeingDragged, pendingReorderCallbackInvocation, _] ->
                 !isBeingDragged && pendingReorderCallbackInvocation
             }
-            .map { (_, _, orderedItems) ->
+            .map { [_, _, orderedItems] ->
                 orderedItems.filter { it.initialIndex != it.newIndex }.toImmutableList()
             }
             .distinctUntilChanged()

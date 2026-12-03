@@ -11,6 +11,10 @@ group = "com.ernestoyaquello.dragdropswipelazycolumn"
 version = "0.10.2"
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xname-based-destructuring=complete")
+    }
+
     android {
         namespace = "com.ernestoyaquello.dragdropswipelazycolumn"
         buildToolsVersion = "37.0.0"
